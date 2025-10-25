@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Secret 💖</title>
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    font-family: 'Poppins', sans-serif;
+    color: #fff;
+    text-align: center;
+  }
+
+  h1 {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+    text-shadow: 0 0 10px rgba(255, 0, 100, 0.6);
+  }
+
+  button {
+    background: white;
+    color: #ff1e56;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 30px;
+    font-size: 1.1em;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  }
+
+  button:hover {
+    background: #ff1e56;
+    color: white;
+    transform: scale(1.05);
+  }
+
+  .popup {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.9);
+    color: #e91e63;
+    border-radius: 20px;
+    padding: 40px;
+    text-align: center;
+    width: 80%;
+    max-width: 400px;
+    display: none;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    animation: popIn 1s ease forwards;
+  }
+
+  @keyframes popIn {
+    0% { transform: scale(0); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  .heart {
+    position: absolute;
+    color: #ff3366;
+    font-size: 25px;
+    animation: floatUp 6s linear infinite;
+    opacity: 0.8;
+  }
+
+  @keyframes floatUp {
+    0% {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(-100vh) scale(0.5);
+      opacity: 0;
+    }
+  }
+</style>
+</head>
+<body>
+
+<h1>💌 Hey, I have something special to tell you...</h1>
+<p>Click the button when you're ready ❤️</p>
+<button onclick="revealLove()">Reveal My Secret</button>
+
+<div class="popup" id="Secret">
+  <h2>💖 Happy 26th Months, My Laloves 💖</h2>
+  <p>Goodmorning to my favorite person in the world, I just want to tell you that I really appriciate you.
+    I know you get tired of me because of my moods, my overthinking, and my flaws. 
+    But even when things get hard, you still choose to stay by my side, and that means 
+    the world to me. Thank you for not giving up on me when you easily could have. Thank 
+    you for understanding me, even when I fail to explain myself. </p>
+  <p>For the past 26 months, you’ve been my comfort, my safe place, and my reason to smile every day. 
+    We’ve been through happy days and hard nights, but we always find our way back to love. I’m so lucky 
+    to have you, someone who loves me even when I’m not easy to love.</p>
+  <p>I’m sorry for the times I made you sad, and for the times I didn’t listen.
+     But please know, you are enough, my heart only beats for you. You’re my fav person, my peace, 
+     and my enemy. I love you mwa mwa mwa mwa</p>
+  <p>Happy 26th months, my love. I’ll keep choosing you today, tomorrow, and always. ❤️💕</p>
+</div>
+
+<script>
+  function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💗";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = Math.random() * 3 + 3 + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 6000);
+  }
+
+  setInterval(createHeart, 300);
+
+  function revealLove() {
+    document.getElementById("Secret").style.display = "block";
+  }
+</script>
+
+</body>
+</html>
